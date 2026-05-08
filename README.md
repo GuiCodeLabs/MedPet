@@ -81,6 +81,17 @@ Responsável por registrar atendimentos, histórico clínico e observações sob
 
 ## 🧱 Tecnologias Utilizadas
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens)
+![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)
+
+<br>
+
 - **Python** — linguagem principal do projeto;
 - **FastAPI** — criação da API REST;
 - **Streamlit** — construção da interface web;
@@ -122,28 +133,33 @@ MedPet/
 │   │   ├── models/           # Tabelas do banco de dados
 │   │   │   ├── __init__.py
 │   │   │   ├── usuario.py
-│   │   │   ├── animal.py
-│   │   │   └── consulta.py
+│   │   │   ├── cliente.py
+│   │   │   ├── pet.py
+│   │   │   └── atendimento.py
 │   │   ├── schemas/          # Validação de dados (Pydantic)
 │   │   │   ├── __init__.py
 │   │   │   ├── usuario_schema.py
-│   │   │   ├── animal_schema.py
-│   │   │   └── consulta_schema.py
+│   │   │   ├── cliente_schema.py
+│   │   │   ├── pet_schema.py
+│   │   │   └── atendimento_schema.py
 │   │   ├── routes/           # Endpoints da API
 │   │   │   ├── __init__.py
 │   │   │   ├── usuario_routes.py
-│   │   │   ├── animal_routes.py
-│   │   │   └── consulta_routes.py
+│   │   │   ├── cliente_routes.py
+│   │   │   ├── pet_routes.py
+│   │   │   └── atendimento_routes.py
 │   │   ├── services/         # Regras de negócio
 │   │   │   ├── __init__.py
 │   │   │   ├── usuario_service.py
-│   │   │   ├── animal_service.py
-│   │   │   └── consulta_service.py
+│   │   │   ├── cliente_service.py
+│   │   │   ├── pet_service.py
+│   │   │   └── atendimento_service.py
 │   │   └── repositories/     # Operações no banco de dados
 │   │       ├── __init__.py
 │   │       ├── usuario_repository.py
-│   │       ├── animal_repository.py
-│   │       └── consulta_repository.py
+│   │       ├── cliente_repository.py
+│   │       ├── pet_repository.py
+│   │       └── atendimento_repository.py
 │   │
 │   ├── tests/                # Testes automatizados
 │   │   ├── __init__.py
@@ -202,34 +218,6 @@ GET    /atendimentos/{id}
 PUT    /atendimentos/{id}
 DELETE /atendimentos/{id}
 ```
-
----
-
-## 📋 Requisitos Funcionais
-
-| Código | Requisito | Descrição |
-|---|---|---|
-| RF01 | Cadastrar usuário | Permitir o cadastro de usuários do sistema. |
-| RF02 | Autenticar usuário | Permitir login com validação de credenciais. |
-| RF03 | Gerenciar clientes | Permitir cadastrar, listar, editar e excluir clientes. |
-| RF04 | Gerenciar pets | Permitir cadastrar, listar, editar e excluir pets. |
-| RF05 | Vincular pet ao tutor | Associar cada pet a um cliente responsável. |
-| RF06 | Gerenciar atendimentos | Permitir registrar e consultar atendimentos veterinários. |
-| RF07 | Consultar histórico | Permitir visualizar atendimentos anteriores de um pet. |
-| RF08 | Emitir consultas simples | Permitir listagens e filtros básicos. |
-
----
-
-## 🔒 Requisitos Não Funcionais
-
-| Código | Requisito | Descrição |
-|---|---|---|
-| RNF01 | Usabilidade | A interface deve ser simples e intuitiva. |
-| RNF02 | Segurança | O sistema deve possuir autenticação de usuários. |
-| RNF03 | Organização | O código deve ser modular e separado por responsabilidades. |
-| RNF04 | Desempenho | As consultas principais devem responder de forma rápida. |
-| RNF05 | Manutenibilidade | A estrutura deve facilitar futuras melhorias. |
-| RNF06 | Documentação | A API deve possuir documentação via Swagger/FastAPI. |
 
 ---
 
@@ -331,16 +319,14 @@ A divisão das tarefas foi pensada para que todos possam participar do planejame
 
 ## 📄 Documentação do Projeto
 
-A documentação deve conter:
+A documentação detalhada do projeto está organizada na pasta `docs/`.
 
-- Escopo do sistema;
-- Requisitos funcionais e não funcionais;
-- Casos de uso;
-- Diagrama de classes;
-- Diagrama de atividades;
-- Diagrama de sequência;
-- Estrutura da API;
-- README no GitHub.
+| Documento | Descrição |
+|---|---|
+| [`requisitos.md`](docs/requisitos.md) | Apresenta os requisitos funcionais, não funcionais, regras de negócio e entidades principais do sistema. |
+| [`casos-de-uso.md`](docs/casos-de-uso.md) | Descreve os atores do sistema, casos de uso e fluxos principais. |
+| [`roteiro-apresentacao.md`](docs/roteiro-apresentacao.md) | Contém o roteiro resumido para a apresentação do projeto. |
+| `diagramas/` | Pasta destinada aos diagramas UML do sistema. |
 
 ---
 
