@@ -128,58 +128,83 @@ MedPet/
 │
 ├── backend/                  # API Rest com FastAPI
 │   ├── app/
-│   │   ├── main.py
-│   │   ├── database.py
-│   │   ├── models/           # Tabelas do banco de dados
+│   │   ├── core/             # Configurações e segurança do sistema
 │   │   │   ├── __init__.py
-│   │   │   ├── usuario.py
+│   │   │   ├── config.py
+│   │   │   ├── security.py
+│   │   │   └── dependencies.py
+│   │   ├── models/           # Tabelas do banco de dados (SQLAlchemy)
+│   │   │   ├── __init__.py
+│   │   │   ├── atendimento.py
 │   │   │   ├── cliente.py
 │   │   │   ├── pet.py
-│   │   │   └── atendimento.py
-│   │   ├── schemas/          # Validação de dados (Pydantic)
+│   │   │   └── usuario.py
+│   │   ├── repositories/     # Operações no banco de dados
 │   │   │   ├── __init__.py
-│   │   │   ├── usuario_schema.py
-│   │   │   ├── cliente_schema.py
-│   │   │   ├── pet_schema.py
-│   │   │   └── atendimento_schema.py
-│   │   ├── routes/           # Endpoints da API
+│   │   │   ├── atendimento_repository.py
+│   │   │   ├── cliente_repository.py
+│   │   │   ├── pet_repository.py
+│   │   │   └── usuario_repository.py
+│   │   ├── routes/           # Endpoints da API (Rotas)
 │   │   │   ├── __init__.py
-│   │   │   ├── usuario_routes.py
+│   │   │   ├── auth_routes.py
+│   │   │   ├── atendimento_routes.py
 │   │   │   ├── cliente_routes.py
 │   │   │   ├── pet_routes.py
-│   │   │   └── atendimento_routes.py
-│   │   ├── services/         # Regras de negócio
+│   │   │   └── usuario_routes.py
+│   │   ├── schemas/          # Validação de dados (Pydantic)
 │   │   │   ├── __init__.py
-│   │   │   ├── usuario_service.py
+│   │   │   ├── auth_schema.py
+│   │   │   ├── atendimento_schema.py
+│   │   │   ├── cliente_schema.py
+│   │   │   ├── pet_schema.py
+│   │   │   └── usuario_schema.py
+│   │   ├── services/         # Regras de negócio da aplicação
+│   │   │   ├── __init__.py
+│   │   │   ├── auth_service.py
+│   │   │   ├── atendimento_service.py
 │   │   │   ├── cliente_service.py
 │   │   │   ├── pet_service.py
-│   │   │   └── atendimento_service.py
-│   │   └── repositories/     # Operações no banco de dados
-│   │       ├── __init__.py
-│   │       ├── usuario_repository.py
-│   │       ├── cliente_repository.py
-│   │       ├── pet_repository.py
-│   │       └── atendimento_repository.py
+│   │   │   └── usuario_service.py
+│   │   ├── database.py       # Conexão e Sessão do Banco de Dados
+│   │   └── main.py           # Ponto de entrada da API
 │   │
-│   ├── tests/                # Testes automatizados
-│   │   ├── __init__.py
-│   │   └── test_api.py
+│   ├── scripts/              # Scripts auxiliares e de povoamento
+│   │   └── seed.py
 │   │
+│   ├── Dockerfile            # Dockerfile para containerização do Backend
 │   └── requirements.txt      # Dependências do backend
 │
 ├── frontend/                 # Interface Web com Streamlit
-│   ├── app.py
+│   ├── app.py                # Ponto de entrada do Frontend
+│   ├── Dockerfile            # Dockerfile para containerização do Frontend
 │   └── requirements.txt      # Dependências do frontend
 │
-├── docs/                     # Documentação do projeto
-│   ├── requisitos.md
-│   ├── casos-de-uso.md
-│   ├── roteiro-apresentacao.md
-│   └── diagramas/
+├── tests/                    # Pasta raiz de testes automatizados
+│   ├── __init__.py           # Inicializador de módulo de testes
+│   ├── conftest.py           # Fixtures e configurações globais do Pytest
+│   ├── api/                  # Testes integrados da API
+│   │   └── __init__.py
+│   ├── ui/                   # Testes de interface visual
+│   │   └── __init__.py
+│   └── unit/                 # Testes unitários de serviços e regras
+│       └── __init__.py
 │
-├── README.md                 # Documentação principal
-├── docker-compose.yml        # Configuração para containers
-└── .gitignore
+├── docs/                     # Documentação de modelagem e requisitos
+│   ├── diagramas/            # Modelagens UML (Usecase, Class, etc.)
+│   ├── casos-de-uso.md
+│   ├── requisitos.md
+│   └── roteiro-apresentacao.md
+│
+├── .github/                  # Configurações do GitHub Actions (CI/CD)
+│   └── workflows/
+│       └── ci.yml            # Pipeline de integração contínua (testes e linting)
+│
+├── .env.example              # Exemplo de variáveis de ambiente configuráveis
+├── .gitignore
+├── docker-compose.yml        # Configuração para containers Docker
+├── requirements-dev.txt      # Dependências do ambiente de desenvolvimento
+└── README.md                 # Documentação principal do projeto
 ```
 
 ---
@@ -301,6 +326,18 @@ streamlit run app.py
 ```
 
 - **Acesso à Interface Web:** `http://localhost:8501`
+
+### 5. Execute os Testes Automatizados (Opcional)
+
+Com a estrutura de testes na raiz do projeto, você pode executar as checagens e testes usando as dependências de desenvolvimento:
+
+```bash
+# Instale as dependências de desenvolvimento
+pip install -r requirements-dev.txt
+
+# Execute os testes com PYTHONPATH apontando para a pasta backend
+PYTHONPATH=backend pytest tests/
+```
 
 ---
 
